@@ -1,0 +1,8 @@
+# Set aHR0cHM6Ly9naXRodWIuY29tL3NldHRpbmdzL3Rva2Vucwo=
+export g_token="${GITHUB_TOKEN}"
+
+# Set aHR0cHM6Ly9wbGF0Zm9ybS5vcGVuYWkuY29tL2FwaS1rZXlzCg==
+export OPENAI_API_KEY="${OPENAI_API_KEY}"
+
+# Set aHR0cHM6Ly9haXN0dWRpby5nb29nbGUuY29tL2FwcC9hcGlrZXkK
+export GEMINI_API_KEY="${GEMINI_API_KEY}"
