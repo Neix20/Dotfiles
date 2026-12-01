@@ -1,0 +1,47 @@
+{
+	// Place your snippets for dockerfile here. Each snippet is defined under a snippet name and has a prefix, body and 
+	// description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the 
+	// same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// },
+	"Nginx Example": {
+		"prefix": "nginx",
+		"body": [
+			"FROM nginx:latest",
+			"",
+			"# Replace Web Config",
+			"COPY ./nginx/default.conf /etc/nginx/conf.d/default.conf",
+			"",
+			"COPY dist/  /usr/share/nginx/html/"
+		],
+		"description": "Build from Nginx"
+	},
+	"DockerFile Basic Simple": {
+		"prefix": "init",
+		"body": [
+			"FROM alpine:3.20",
+			"",
+			"RUN apk update && apk add --no-cache \\",
+			"  bash \\",
+			"  python3 \\",
+			"  nodejs \\",
+			"  git \\",
+			"  curl \\",
+			"  bash-completion \\",
+			"  sudo \\",
+			"  neovim \\",
+			"  && apk add openjdk21 --repository=http://dl-cdn.alpinelinux.org/alpine/v3.20/community",
+			"",
+			"ENTRYPOINT [ \"/bin/sh\", \"-c\", \"sleep infinity\" ]"
+		],
+		"description": "Docker basic Simple"
+	}
+}

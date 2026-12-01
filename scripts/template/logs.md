@@ -1,5 +1,0 @@
-
-# Logs
-
-
-[Back](./../index.md)
