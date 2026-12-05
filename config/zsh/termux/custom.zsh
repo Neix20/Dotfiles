@@ -4,7 +4,6 @@ function list_all() {
     "title"
     "fortune_xe"
     "compare"
-    "cowsay_color"
   )
   for item in "${arr[@]}"; do
     echo $item
@@ -15,41 +14,29 @@ function title() {
   echo -ne "\033]0;"$*"\007"
 }
 
-function cowsay_color() {
-  local CYAN=$(printf '\033[1;36m')
-  local RESET=$(printf '\033[0m')
-
-  cowsay "$@" | sed "s/^/${CYAN}/; s/$/${RESET}/"
-}
-
 function compare() {
   grep -Fxvf $1 $2
 }
 
 function fortune_xe() {
-  # Parameters
-  file_path="/Users/justin/Documents/fortune.json"
-  url="https://raw.githubusercontent.com/Neix20/Dotfiles/master/fortunes/data.json"
+  local file="${FORTUNE_FILE:-$HOME/.cache/fortune.json}"
+  local url="https://raw.githubusercontent.com/Neix20/Dotfiles/main/config/fortune/data.json"
 
-  # Check if fortune file exists
-  if [ ! -f "$file_path" ]; then
-    curl -s $url -o $file_path
+  # -s is false for missing or empty files; temp file keeps a failed download out of the cache
+  if [[ ! -s $file ]]; then
+    mkdir -p "${file:h}"
+    curl -fsSL --max-time 10 "$url" -o "$file.tmp" && mv "$file.tmp" "$file" || {
+      rm -f "$file.tmp"
+      print -u2 "fortune_xe: download failed"
+      return 1
+    }
   fi
 
-  # Return in format "${quote}; ${author}"
-  fortune_data=$(cat $file_path | python -c 'import sys, json, random; data = json.load(sys.stdin); id = random.randint(0, len(data)); print(data[id]["quote"] + ";;; " + data[id]["author"])')
+  python - "$file" <<'PY'
+import json, random, sys
 
-  # Generate Quote and Author
-  quote=$(echo "$fortune_data" | awk -F';;; ' '{ print $1 }')
-  author=$(echo "$fortune_data" | awk -F';;; ' '{ print $2 }')
-
-  # Color Coding
-  NC="\033[1;m"
-
-  quote="\033[1;36m$quote$NC"
-  author="\033[1;35m$author$NC"
-
-  output="$quote\\n\\t$author\x1b[0m"
-
-  echo -e $output
+with open(sys.argv[1], encoding="utf-8") as f:
+    item = random.choice(json.load(f))
+print(f"\033[1;36m{item['quote']}\033[0m\n\t\033[1;35m{item['author']}\033[0m")
+PY
 }
