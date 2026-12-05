@@ -6,7 +6,6 @@ export PATH=$PATH:/Users/justin/WebDriver/geckodriver
 
 # https://stackoverflow.com/questions/65612411/forcing-docker-to-use-linux-amd64-platform-by-default-on-macos
 # export DOCKER_DEFAULT_PLATFORM="linux/amd64"
-export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:/Users/justin/.lmstudio/bin"
@@ -20,11 +19,12 @@ export PATH="/Users/justin/.opencode/bin:$PATH"
 # Add GO
 export PATH="$HOME/go/bin:$PATH"
 
+# Don't allow Homebrew to Auto Update
+export HOMEBREW_NO_AUTO_UPDATE=1
+
 ##########
 # Custom #
 ##########
-
-export nvimHome=$HOME/.config/nvim
 
 eval export PATH="/Users/justin/.jenv/shims:${PATH}"
 
@@ -67,3 +67,16 @@ fi
 
 # Rust
 . "$HOME/.cargo/env"
+
+##############
+# Navigation #
+##############
+
+export devHome="$HOME/Documents/custom-programs"
+export devLog="$devHome/dev-logs"
+
+export configHome="$HOME/.config"
+
+export zshHome="$configHome/zsh"
+export nvimHome="$configHome/nvim"
+

@@ -4,21 +4,10 @@ alias grep='grep --color'
 # Some shortcuts for different directory listings
 alias ls='lsd'
 alias cat='bat'
-alias z='zoxide'
 
 alias cls="clear"
-
-alias tf='terraform'
-alias k='kubectl'
-
 # Override vi
 alias vi="nvim"
-
-# Custom Location
-alias gitCC='git-conventional-commits'
-
-alias tailscale='/Applications/Tailscale.app/Contents/MacOS/Tailscale'
-alias ts='/Applications/Tailscale.app/Contents/MacOS/Tailscale'
 
 alias python="python3"
 alias pip="pip3"
@@ -28,14 +17,6 @@ alias icat="kitten icat"
 
 # Code for Quick Override
 alias refresh-source="source ~/.zshrc"
-
-##############
-# Navigation #
-##############
-
-alias devLogs="cd ~/Documents/custom-programs/dev-logs/"
-alias zshHome="cd ~/.config/zsh/"
-alias nvimHome="cd ~/.config/nvim/"
 
 ################
 # Colors Alias #
